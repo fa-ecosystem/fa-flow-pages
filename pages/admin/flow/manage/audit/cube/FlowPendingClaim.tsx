@@ -42,7 +42,7 @@ export default function FlowPendingClaim() {
               apiPage={flowTaskApi.pagePendingClaim}
               searchKey="processName"
               sorter="t.create_time DESC"
-              renderItem={(item: Flow.FlowTaskRet, index: number) => {
+              renderItem={(item: Flow.FlowTaskRet) => {
                 return (
                   <div key={item.taskId} className="fa-mt6 fa-mb6">
                     <div
@@ -88,7 +88,7 @@ export default function FlowPendingClaim() {
             <section className="fa-full fa-islands-panel fa-relative fa-scroll-hidden" aria-label="认领任务详情">
             {task && (
               <div>
-                <FlowInstanceDeal type="claim" instanceId={task.instanceId} taskId={task.taskId} onSuccess={() => refresh()} />
+                <FlowInstanceDeal type="claim" taskId={task.taskId} onSuccess={() => refresh()} />
               </div>
             )}
             </section>

@@ -1,6 +1,5 @@
-import React from 'react';
 import { BaseSelect, BaseSelectProps } from '@fa/ui';
-import { Flow, Rbac } from '@/types';
+import { Flow } from '@/types';
 import { flowFormApi as api } from '@/services';
 
 /**

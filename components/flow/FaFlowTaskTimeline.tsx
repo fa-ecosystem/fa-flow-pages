@@ -1,6 +1,6 @@
 import React from 'react';
 import { Timeline, Typography, Tag } from 'antd';
-import { ClockCircleOutlined, UserOutlined, CheckCircleOutlined } from '@ant-design/icons';
+import { ClockCircleOutlined, CheckCircleOutlined } from '@ant-design/icons';
 import { Flow } from '@features/fa-flow-pages/types';
 
 const { Text } = Typography;

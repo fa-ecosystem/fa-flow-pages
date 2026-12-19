@@ -115,7 +115,6 @@ export default function FaFormEditorItem({ formItem, flowNode, disabled, showMod
           }
           root={false}
           allowIn={false}
-          allowOut={false}
         />
       </Form.Item>
     );
@@ -149,7 +148,6 @@ export default function FaFormEditorItem({ formItem, flowNode, disabled, showMod
         }
         root={false}
         allowIn={true}
-        allowOut={true}
       />
     );
   }

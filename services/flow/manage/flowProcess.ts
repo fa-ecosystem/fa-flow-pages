@@ -1,6 +1,6 @@
 import { GATE_APP } from '@/configs';
 import { BaseApi, Fa } from '@fa/ui';
-import { Flow, Flw } from '@/types';
+import { Flow } from '@/types';
 
 /** ------------------------------------------ FLOW-流程定义 操作接口 ------------------------------------------ */
 class Api extends BaseApi<Flow.FlowProcess, number> {

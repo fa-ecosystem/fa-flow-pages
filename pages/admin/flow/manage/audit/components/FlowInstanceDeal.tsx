@@ -1,6 +1,6 @@
 import { flowProcessApi, flowTaskApi } from '@/services';
 import { Flow } from '@/types';
-import { ApartmentOutlined, CheckOutlined, CloseOutlined, CommentOutlined, FormOutlined, HistoryOutlined } from '@ant-design/icons';
+import { ApartmentOutlined, CheckOutlined, CloseOutlined, CommentOutlined, FormOutlined } from '@ant-design/icons';
 import { FaFlexRestLayout, FaLazyContainer, FaUtils, PageLoading } from '@fa/ui';
 import { FaWorkFlow, FaFlowTaskTimeline } from '@features/fa-flow-pages/components';
 import { Button, Input, message, Modal, Segmented, Space, Splitter, Typography } from 'antd';
@@ -11,13 +11,12 @@ import { useFlowAuditContext } from '../contexts/FlowAuditContext';
 
 
 interface FlowInstanceDealProps {
-  instanceId: string;
   taskId: string;
   onSuccess?: () => void;
   type?: 'audit' | 'view' | 'claim'; // 审批 or 查看 or 认领
 }
 
-export default function FlowInstanceDeal({ instanceId, taskId, onSuccess, type = 'view' }: FlowInstanceDealProps) {
+export default function FlowInstanceDeal({ taskId, onSuccess, type = 'view' }: FlowInstanceDealProps) {
   const { refreshCount } = useFlowAuditContext();
   const [tab, setTab] = useState('form');
   const [info, setInfo] = useState<Flow.FlowApprovalInfo>()

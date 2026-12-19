@@ -19,7 +19,6 @@ export interface FaFormEditorProps {
   flowForm: Flow.FlowForm;
   config?: Flow.FlowFormConfig;
   onChange?: (config: Flow.FlowFormConfig) => void;
-  onClickItem?: (item: Flow.FlowFormItem) => void;
 }
 
 /**
@@ -27,7 +26,7 @@ export interface FaFormEditorProps {
  * @author xu.pengfei
  * @date 2025-12-16 16:38:38
  */
-export default function FaFormEditor({ flowForm, config:outConfig, onChange, onClickItem }: FaFormEditorProps) {
+export default function FaFormEditor({ flowForm, config: outConfig, onChange }: FaFormEditorProps) {
   const config = useFaFormStore((state) => state.config);
   const initialized = useFaFormStore((state) => state.initialized);
   const init = useFaFormStore((state) => state.init);

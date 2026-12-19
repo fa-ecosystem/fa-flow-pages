@@ -4,7 +4,6 @@ import { flowTaskApi } from "@features/fa-flow-pages/services";
 import { Form, Input, Splitter, Tag } from "antd";
 import { useRef, useState } from "react";
 import useBus from "use-bus";
-import FlowInstanceDeal from "../components/FlowInstanceDeal";
 import FlowInstanceView from "../components/FlowInstanceView";
 
 /**
@@ -43,7 +42,7 @@ export default function FlowMyReceived() {
               apiPage={flowTaskApi.pageMyReceived}
               searchKey="processName"
               sorter="t.create_time DESC"
-              renderItem={(item: Flow.FlowTaskRet, index: number) => {
+              renderItem={(item: Flow.FlowTaskRet) => {
                 return (
                   <div key={item.taskId} className="fa-mt6 fa-mb6">
                     <div
@@ -89,7 +88,7 @@ export default function FlowMyReceived() {
             <section className="fa-full fa-islands-panel fa-relative fa-scroll-hidden" aria-label="收到的任务详情">
             {task && (
               <div>
-                <FlowInstanceView instanceId={task.instanceId} taskId={task.taskId} onSuccess={() => refresh()} />
+                <FlowInstanceView instanceId={task.instanceId} />
               </div>
             )}
             </section>

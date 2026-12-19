@@ -42,7 +42,7 @@ export default function FlowMyApplications() {
               apiPage={flowTaskApi.pageMyApplications}
               searchKey="processName"
               sorter="t.create_time DESC"
-              renderItem={(item: Flow.FlowHisInstanceRet, index: number) => {
+              renderItem={(item: Flow.FlowHisInstanceRet) => {
                 return (
                   <div key={item.instanceId} className="fa-mt6 fa-mb6">
                     <div
@@ -94,7 +94,7 @@ export default function FlowMyApplications() {
           <div className="fa-flex-column fa-full fa-islands-main">
             <section className="fa-full fa-islands-panel fa-relative fa-scroll-hidden" aria-label="申请详情">
             {instance && (
-              <FlowInstanceView instanceId={instance.instanceId} onSuccess={() => refresh()} />
+              <FlowInstanceView instanceId={instance.instanceId} />
             )}
             </section>
           </div>

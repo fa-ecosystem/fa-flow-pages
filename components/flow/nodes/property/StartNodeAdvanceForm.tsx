@@ -1,6 +1,6 @@
 import { Flw } from '@/types';
 import { Checkbox, Form, Input, Radio, Select, Switch } from 'antd';
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useWorkFlowStore } from '../../stores/useWorkFlowStore';
 import './index.scss'
 
@@ -57,10 +57,7 @@ export default function StartNodeAdvanceForm({ node }: StartNodeAdvanceFormProps
 
   return (
     <Form form={form} disabled={readOnly} className='fa-full-w fa-p12' styles={{ label: {width: 90} }}
-      onValuesChange={(cv, av) => {
-        // console.log('cv', cv, 'av', av)
-        onChange(av)
-      }}
+      onValuesChange={(_, values) => onChange(values)}
     >
       <div>
         <div className='fa-text-b fa-mb12'>操作设置</div>

@@ -5,7 +5,7 @@ import FaFormEditorItem from './cube/FaFormEditorItem';
 import { FaUtils } from '@fa/ui';
 import { useFaFormStore } from './stores/useFaFormStore';
 import { findFormItemById, removeFormItemById } from './utils';
-import { CopyOutlined, DeleteOutlined } from '@ant-design/icons';
+import { DeleteOutlined } from '@ant-design/icons';
 import { isContainer } from './config';
 
 export interface FaFormDragLayoutProps {
@@ -18,15 +18,13 @@ export interface FaFormDragLayoutProps {
   root?: boolean;
   /** 是否允许拖入 */
   allowIn?: boolean;
-  /** 是否允许拖出 */
-  allowOut?: boolean;
 }
 
 /**
  * @author xu.pengfei
  * @date 2026-01-27 20:47:30
  */
-export default function FaFormDragLayout({ parentId, items, onChange, header, root = false, allowIn = false, allowOut = false }: FaFormDragLayoutProps) {
+export default function FaFormDragLayout({ parentId, items, onChange, header, root = false, allowIn = false }: FaFormDragLayoutProps) {
   const { token } = theme.useToken();
   // 从 store 中获取拖拽状态
   const draggedId = useFaFormStore((state) => state.draggedId);
@@ -60,13 +58,6 @@ export default function FaFormDragLayout({ parentId, items, onChange, header, ro
 
   // 拖动开始
   const handleDragStart = (e: React.DragEvent<HTMLDivElement>, id: string) => {
-    // 检查是否允许拖出
-    // if (parentId && !allowOut) {
-    //   console.log('FaFormDragLayout handleDragStart - 不允许拖出', parentId || 'root');
-    //   e.preventDefault();
-    //   return;
-    // }
-
     e.stopPropagation();
     setDraggedId(id);
     e.dataTransfer.effectAllowed = 'move';
@@ -455,9 +446,6 @@ export default function FaFormDragLayout({ parentId, items, onChange, header, ro
               {/* 操作按钮 */}
               {isSelected && (
                 <Space style={{ position: 'absolute', top: 0, right: 10, zIndex: 999 }}>
-                  {/* <Button size='small' onClick={(e) => {
-                    FaUtils.preventEvent(e);
-                  }} shape="circle" icon={<CopyOutlined />} color="primary" variant="outlined" /> */}
                   <Button size='small' onClick={(e) => {
                     FaUtils.preventEvent(e);
                     removeFormItem(item.id);

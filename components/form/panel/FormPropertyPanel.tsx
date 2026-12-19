@@ -1,5 +1,5 @@
-import { Form, InputNumber, Radio } from 'antd';
-import React, { useEffect } from 'react';
+import { Form, InputNumber } from 'antd';
+import { useEffect } from 'react';
 import { useFaFormStore } from '../stores/useFaFormStore';
 
 /**

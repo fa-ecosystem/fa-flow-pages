@@ -42,7 +42,7 @@ export default function FlowMyApproved() {
               apiPage={flowTaskApi.pageMyApproved}
               searchKey="processName"
               sorter="t.create_time DESC"
-              renderItem={(item: Flow.FlowHisInstanceRet, index: number) => {
+              renderItem={(item: Flow.FlowHisInstanceRet) => {
                 return (
                   <div key={item.instanceId} className="fa-mt6 fa-mb6">
                     <div
@@ -88,7 +88,7 @@ export default function FlowMyApproved() {
             <section className="fa-full fa-islands-panel fa-relative fa-scroll-hidden" aria-label="已审批任务详情">
             {instance && (
               <div>
-                <FlowInstanceView instanceId={instance.instanceId} onSuccess={() => refresh()} />
+                <FlowInstanceView instanceId={instance.instanceId} />
               </div>
             )}
             </section>

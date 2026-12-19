@@ -11,12 +11,9 @@ import FlowFormView from './FlowFormView';
 
 interface FlowInstanceViewProps {
   instanceId: string;
-  // taskId: string;
-  onSuccess?: () => void;
-  type?: 'audit' | 'view' | 'claim'; // 审批 or 查看 or 认领
 }
 
-export default function FlowInstanceView({ instanceId, onSuccess, type = 'view' }: FlowInstanceViewProps) {
+export default function FlowInstanceView({ instanceId }: FlowInstanceViewProps) {
   const loading = useApiLoading(flowProcessApi.getUrl(`getApprovalInfoById/${instanceId}`));
   const [tab, setTab] = useState('form');
   const [info, setInfo] = useState<Flow.FlowApprovalInfo>()

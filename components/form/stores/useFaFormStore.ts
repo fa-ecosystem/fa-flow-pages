@@ -1,8 +1,6 @@
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import { FaUtils } from '@fa/ui';
 import { Flow } from '@/types';
-import { Layout, LayoutItem } from 'react-grid-layout';
 import { findFormItemById, updateFormItemById, removeFormItemById } from '../utils';
 
 interface FaFormState {
@@ -19,8 +17,6 @@ interface FaFormState {
   isDropHandling: boolean;
   // 初始化配置
   init: (flowForm: Flow.FlowForm) => void;
-  // 添加表单项
-  addFormItem: (type: Flow.FlowFormItemType, item: LayoutItem, layout: Layout) => void;
   // 删除表单项
   removeFormItem: (id: string) => void;
   // 更新表单项
@@ -35,7 +31,6 @@ interface FaFormState {
   clearConfig: () => void;
   // 清空表单
   clearFormItems: () => void;
-  setLayout: (layout: Layout) => void;
   setSelectedFormItem: (item?: Flow.FlowFormItem) => void;
   updateSelectedFormItem: (updates: Partial<Flow.FlowFormItem>) => void;
   // 设置拖拽状态
@@ -49,7 +44,7 @@ interface FaFormState {
 
 export const useFaFormStore = create<FaFormState>()(
   devtools<FaFormState>(
-    (set, get) => ({
+    (set) => ({
       flowForm: {} as Flow.FlowForm,
       config: {} as Flow.FlowFormConfig,
       selectedFormItem: undefined,
@@ -69,15 +64,6 @@ export const useFaFormStore = create<FaFormState>()(
           draggedId: null,
           dragOverId: null,
         })),
-
-      addFormItem: (type, itemLayout, layout) =>
-        set((state) => {
-          return {
-            config: {
-              ...state.config,
-            },
-          };
-        }),
 
       removeFormItem: (id) =>
         set((state) => {
@@ -140,16 +126,6 @@ export const useFaFormStore = create<FaFormState>()(
             },
           },
         })),
-
-      setLayout: (layout) =>
-        set((state) => {
-          return {
-            config: {
-              ...state.config,
-              layout,
-            },
-          };
-        }),
 
       setSelectedFormItem: (item) =>
         set(() => ({
