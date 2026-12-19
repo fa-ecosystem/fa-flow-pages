@@ -30,6 +30,7 @@ export default function NodeWrap({ node, parentNode }: NodeWrapProps) {
   const selectNode = useWorkFlowStore(state => state.selectNode);
 
   if (isNil(node)) return null;
+  const { nodeKey } = node;
 
   function handleClickCapture(event: MouseEvent<HTMLDivElement>) {
     const target = event.target instanceof Element ? event.target : null;
@@ -40,13 +41,13 @@ export default function NodeWrap({ node, parentNode }: NodeWrapProps) {
     const conditionNodeKey = target?.closest('.auto-judge')?.querySelector<HTMLElement>('[data-flow-node-key]')?.dataset.flowNodeKey;
     event.preventDefault();
     event.stopPropagation();
-    selectNode(conditionNodeKey || node.nodeKey);
+    selectNode(conditionNodeKey || nodeKey);
   }
 
   return (
     <div
-      className={clsx('fa-workflow-node', cls, selectedNodeKey === node.nodeKey && 'fa-workflow-node-selected')}
-      data-flow-node-key={node.nodeKey}
+      className={clsx('fa-workflow-node', cls, selectedNodeKey === nodeKey && 'fa-workflow-node-selected')}
+      data-flow-node-key={nodeKey}
       onClickCapture={handleClickCapture}
     >
       {node.type === FlwEnums.NodeType.major && <Promoter node={node} />}
