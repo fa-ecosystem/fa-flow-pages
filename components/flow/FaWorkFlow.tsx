@@ -16,7 +16,7 @@ import FlowNavigationPanel from './FlowNavigationPanel';
 
 export interface FaWorkFlowProps {
   /** 流程配置 */
-  flowProcess: Flow.FlowProcess;
+  flowProcess?: Flow.FlowProcess;
   /** 流程配置JSON */
   processModel: Flw.ProcessModel;
   onChange?: (processModel: Flw.ProcessModel) => void;

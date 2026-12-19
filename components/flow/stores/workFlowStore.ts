@@ -43,7 +43,7 @@ export interface WorkFlowState {
   undo: () => void;
   redo: () => void;
   /** 流程配置 */
-  flowProcess: Flow.FlowProcess;
+  flowProcess?: Flow.FlowProcess;
   /** workflow config */
   processModel: Flw.ProcessModel;
   /** 当前选中的节点 key */
@@ -52,7 +52,7 @@ export interface WorkFlowState {
   onChange: ((v: Flw.ProcessModel) => void) | undefined;
 
   // 动作方法
-  setFlowProcess: (v: Flow.FlowProcess) => void;
+  setFlowProcess: (v: Flow.FlowProcess | undefined) => void;
   setProcessModel: (v: Flw.ProcessModel) => void;
   selectNode: (nodeKey: string) => void;
   clearSelectedNode: () => void;
@@ -114,7 +114,7 @@ export const createWorkFlowStore = (initial: Partial<Pick<WorkFlowState, 'flowPr
       };
       return {
       // ✅ 状态属性初始值
-      flowProcess: {} as Flow.FlowProcess,
+      flowProcess: undefined,
       processModel: {} as Flw.ProcessModel,
       selectedNodeKey: undefined,
       renderNodes: {},
@@ -276,7 +276,7 @@ export const createWorkFlowStore = (initial: Partial<Pick<WorkFlowState, 'flowPr
 
       clear: () => {
         set({
-          flowProcess: {} as Flow.FlowProcess,
+          flowProcess: undefined,
           processModel: {} as Flw.ProcessModel,
           selectedNodeKey: undefined,
           renderNodes: {},

@@ -26,7 +26,7 @@ function assignees(node: Flw.Node) {
 
 export default function StepFlowEditor({ canvas, issue }: { canvas: ReactNode; issue?: ProcessModelIssue }) {
   const root = useWorkFlowStore(state => state.processModel.nodeConfig);
-  const formId = useWorkFlowStore(state => state.flowProcess.formId);
+  const formId = useWorkFlowStore(state => state.flowProcess?.formId);
   const selected = useWorkFlowStore(state => state.selectedNodeKey);
   const select = useWorkFlowStore(state => state.selectNode);
   const update = useWorkFlowStore(state => state.updateNodeConfig);

@@ -1,16 +1,15 @@
-import { Radio, RadioProps } from "antd";
+import { Radio, type RadioGroupProps } from "antd";
 import { FlwEnums } from "@features/fa-flow-pages/types";
 
 const {NodeSetType, NodeSetTypeMap} = FlwEnums;
 
-export interface NodeSetTypeRadioProps extends RadioProps {
-}
+export type NodeSetTypeRadioProps = RadioGroupProps;
 
 /**
  * @author xu.pengfei
  * @date 2025/8/20 21:36
  */
-export default function NodeSetTypeRadio({...props}: NodeSetTypeRadioProps) {
+export default function NodeSetTypeRadio(props: NodeSetTypeRadioProps) {
   return (
     <Radio.Group
       options={[
