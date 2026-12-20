@@ -60,8 +60,8 @@ export default function FlowFormList() {
             <AuthDelBtn showIcon={false} handleDelete={() => handleDelete(r.id)} />
           </Space>
         ),
-        width: 140,
-        minWidth: 140,
+        width: 150,
+        minWidth: 150,
         fixed: 'right',
         tcRequired: true,
         tcType: 'menu',
